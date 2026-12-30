@@ -5,7 +5,16 @@ import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 import Module from 'node:module'
-import assert from 'node:assert/strict'
+import strict from 'node:assert/strict'
+
+// Counted, so that a run that stops checking things is noticed.
+let passed = 0
+const counted = (check) => (...args) => {
+  const result = check(...args)
+  if (result instanceof Promise) return result.then(() => { passed += 1 })
+  passed += 1
+}
+const assert = new Proxy(counted(strict), { get: (_, name) => counted(strict[name]) })
 
 const root = fs.mkdtempSync(path.join(os.tmpdir(), 'pentimento-vault-'))
 const abs = (p) => path.join(root, p)
@@ -276,6 +285,6 @@ await new Promise((r) => setTimeout(r, 800))
 assert.ok(fs.existsSync(abs('Elsewhere/_history/Fresh/r001.md')), 'the drafts followed the note')
 assert.ok(fs.existsSync(abs('_history/Older')), 'other notes keep their drafts')
 
-console.log('harness: all checks passed')
+console.log(`harness: all checks passed\nℹ pass ${passed}`)
 console.log(notices.join('\n'))
 fs.rmSync(root, { recursive: true })

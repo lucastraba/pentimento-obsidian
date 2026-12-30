@@ -2,7 +2,7 @@ import { PluginSettingTab, Setting, type App, type SettingDefinitionItem } from 
 import type { HistoryFolder } from 'pentimento/model'
 import type PentimentoPlugin from './main'
 
-export interface PentimentoSettings {
+export type PentimentoSettings = {
   /** recorded on each draft; empty means "unknown", as with the CLI outside git */
   author: string
   /** once a day, save a draft of every note that has drafts and changed since the last one */

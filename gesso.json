@@ -1,0 +1,30 @@
+{
+  "kinds": [
+    "node"
+  ],
+  "lint": {
+    "typed": [
+      "src/**/*.ts"
+    ],
+    "ignore": [
+      "main.js"
+    ]
+  },
+  "types": [
+    "tsc --noEmit -p ."
+  ],
+  "tests": [
+    {
+      "name": "tests",
+      "run": "pnpm -s test",
+      "atLeast": 57
+    }
+  ],
+  "steps": [
+    {
+      "name": "Obsidian's plugin rules",
+      "run": "pnpm -s lint",
+      "quick": true
+    }
+  ]
+}

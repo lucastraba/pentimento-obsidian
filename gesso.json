@@ -2,6 +2,8 @@
   "kinds": [
     "node"
   ],
+  "ships": "main",
+  "public": true,
   "lint": {
     "typed": [
       "src/**/*.ts"

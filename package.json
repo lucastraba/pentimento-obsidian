@@ -9,7 +9,7 @@
     "lint": "eslint -c eslint.own.config.mjs --pass-on-unpruned-suppressions .",
     "test": "pnpm run build && node test/harness.mjs",
     "install-vault": "node install.mjs",
-    "prepare": "git config core.hooksPath .githooks || true",
+    "prepare": "node .githooks/switch-on",
     "check": "gesso check"
   },
   "devDependencies": {
@@ -19,7 +19,7 @@
     "esbuild": "^0.25.12",
     "eslint": "^9.39.5",
     "eslint-plugin-obsidianmd": "^0.4.2",
-    "gesso": "github:lucastraba/gesso#v0.6.0",
+    "gesso": "github:lucastraba/gesso#v0.6.4",
     "obsidian": "^1.13.1",
     "pentimento": "^0.13.0",
     "typescript": "5.9",

@@ -19,7 +19,7 @@
     "esbuild": "^0.25.12",
     "eslint": "^9.39.5",
     "eslint-plugin-obsidianmd": "^0.4.2",
-    "gesso": "github:lucastraba/gesso#v0.6.4",
+    "gesso": "github:lucastraba/gesso#v0.7.1",
     "obsidian": "^1.13.1",
     "pentimento": "^0.13.0",
     "typescript": "5.9",
